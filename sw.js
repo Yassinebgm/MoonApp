@@ -1,8 +1,8 @@
-const CACHE_NAME = "hueco-mundo-v1.2.2";
+const CACHE_NAME = "hueco-mundo-v1.2.3";
 const LOCAL_ASSETS = [
   "./",
   "./index.html",
-  "./style.css",
+  "./styles.css",
   "./app.js",
   "./manifest.json",
   "./img/icon-192.png",
@@ -21,8 +21,8 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
     event.waitUntil(
-        cashes.keys().then((keys) =>
-            Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => cashes.delete(k)))
+        caches.keys().then((keys) =>
+            Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
         )
     );
     self.clients.claim();

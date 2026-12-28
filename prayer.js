@@ -129,6 +129,7 @@ document.getElementById("manualLocForm").addEventListener("submit", (event) => {
 function renderPrayer() {
     const now = new Date();
     document.getElementById("hijriText").textContent = hijriText(now);
+    document.getElementById("locSummary").textContent = loc ? "Location: " + loc.lat.toFixed(2) + ", " + loc.lon.toFixed(2) : "Location not set. Open Prayer to set it.";
     const setup = document.getElementById("prayerSetup");
     const main = document.getElementById("prayerMain");
     if (!loc) {
@@ -166,12 +167,18 @@ function tickPrayer() {
 
 // ---------- HOME CHIP ----------
 function tickHome() {
-    const chip = document.getElementById("nextPrayerText");
-    if (!chip) return;
     const state = prayerState(new Date());
-    chip.textContent = state
-        ? "Next: " + PRAYER_LABELS[state.nextName] + " " + fmtClock(state.next) + " (in " + fmtCountdown(state.next - new Date()) + ")"
-        : "Set your location in Prayer to see times";
+    const name = document.getElementById("chipName");
+    if (!name) return;
+    if (!state) {
+        name.textContent = "Set location";
+        document.getElementById("chipAt").textContent = "";
+        document.getElementById("chipLeft").textContent = "--:--";
+        return;
+    }
+    name.textContent = PRAYER_LABELS[state.nextName];
+    document.getElementById("chipAt").textContent = fmtClock(state.next);
+    document.getElementById("chipLeft").textContent = fmtCountdown(state.next - new Date());
 }
 
 // ---------- LOCK-IN ----------
@@ -319,5 +326,7 @@ if (lock) {
 document.getElementById("changeLoc").addEventListener("click", () => {
     loc = null;
     localStorage.removeItem("hm_loc");
+    document.getElementById("settingsView").classList.remove("open");
+    prayerView.classList.add("open");
     renderPrayer();
 });

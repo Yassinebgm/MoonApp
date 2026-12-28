@@ -337,3 +337,33 @@ color: #E8E6DE;
 .hold-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(201,162,75,.35); }
 .hold-label { position: relative; }
 .lock-done { position: absolute; inset: 0; background: #0D1321; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+
+/* ---------- MAQUETTE UI ---------- */
+.menu-item { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; min-height: 84px; padding: 12px 14px; font-size: 13px; font-weight: 500; }
+.menu-item .tile-sub { font-size: 11px; font-weight: 400; color: #8890A6; }
+.menu-item.accent { border-color: #C9A24B; }
+.menu-item.accent svg, .menu-item.accent .tile-sub { color: #C9A24B; }
+svg.i { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.prayer-chip { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 14px; padding: 14px 16px; min-height: 64px; border-radius: 16px; background: #131B2E; border: 1px solid rgba(232,230,222,.16); color: #E8E6DE; font-family: 'JetBrains Mono', monospace; cursor: pointer; text-align: left; }
+.chip-label { display: block; font-size: 10px; letter-spacing: .16em; color: #C9A24B; }
+.chip-right .chip-label { color: #8890A6; letter-spacing: 0; text-align: right; }
+.chip-name { display: block; margin-top: 4px; font: 500 20px/26px 'Spectral', serif; }
+.chip-at { font: 400 13px 'JetBrains Mono', monospace; color: #8890A6; }
+.chip-left { display: block; font-size: 22px; font-weight: 500; text-align: right; }
+.moon-info.open { max-height: 420px; }
+
+.tab-bar { z-index: 40; justify-content: stretch; padding-left: 0; padding-right: 0; }
+.tab-item { flex: 1; min-height: 52px; font-size: 10px; gap: 4px; padding: 6px 0; }
+.tab-item.active::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: #C9A24B; }
+.todo-view { overflow-y: auto; padding-bottom: 110px; }
+h3.sec { margin: 24px 0 8px; font-size: 10px; letter-spacing: .16em; font-weight: 400; color: #8890A6; text-transform: uppercase; }
+
+/* shrunk moon gives its space back, so the tiles fit without scrolling */
+#moonCanvas.shrink { margin: -75px auto -51px; }
+.moon-view { min-height: 0; }
+.app h1 { margin-bottom: 8px; }
+.ground { min-height: 0; padding-top: 16px; padding-bottom: 100px; }
+.moon-info p:not(.x) { margin: 2px 0; }
+.ground { justify-content: flex-start; padding-top: 0; padding-bottom: 92px; }
+.menu-item { background: rgba(13, 19, 33, 0.92); }

@@ -30,25 +30,29 @@
                 <p id="ageText"></p>
                 <p id="nextFullText"></p>
                 <p id="nextNewText"></p>
-                <p id="nextPrayerText"></p>
+                <button id="prayerChip" class="prayer-chip" type="button">
+                    <span><span class="chip-label">NEXT PRAYER</span><span class="chip-name"><span id="chipName">--</span> <span id="chipAt" class="chip-at"></span></span></span>
+                    <span class="chip-right"><span id="chipLeft" class="chip-left"></span><span class="chip-label">left</span></span>
+                </button>
             </div>
         </div>
     </section>
     <section class="ground">
         <nav class="menu">
-            <button class="menu-item">Hadith</button>
-            <button class="menu-item" id="openTodo">Todo</button>
-            <button class="menu-item" id="openPrayer">Prayer</button>
-            <button class="menu-item" id="openBooks">Books</button>
-            <button class="menu-item" id="openManga">Manga</button>
-            <button class="menu-item" id="openLock">Lock-in</button>
+            <button class="menu-item" id="openHadith"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg><span class="tile-title">Hadith</span><span class="tile-sub" id="subHadith">Coming soon</span></button>
+            <button class="menu-item" id="openTodo"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span class="tile-title">Todo</span><span class="tile-sub" id="subTodo"></span></button>
+            <button class="menu-item" id="openPrayer"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6a7 7 0 0 1 14 0v6z"/><path d="M12 7V3"/></svg><span class="tile-title">Prayer</span><span class="tile-sub" id="subPrayer"></span></button>
+            <button class="menu-item" id="openBooks"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg><span class="tile-title">Books</span><span class="tile-sub">Rate and quote</span></button>
+            <button class="menu-item" id="openManga"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v8"/></svg><span class="tile-title">Manga</span><span class="tile-sub">PDF and images</span></button>
+            <button class="menu-item accent" id="openLock"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span class="tile-title">Lock-in</span><span class="tile-sub" id="subLock"></span></button>
         </nav>
     </section>
-    <nav class="tab-bar">
-        <button class="tab-item">Home</button>
-        <button class="tab-item">Favorites</button>
-        <button class="tab-item">Profile</button>
-        <button class="tab-item">Settings</button>
+    <nav class="tab-bar" aria-label="Main">
+        <button class="tab-item" id="tabToday"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg> Today</button>
+        <button class="tab-item" id="tabPrayer"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6a7 7 0 0 1 14 0v6z"/><path d="M12 7V3"/></svg> Prayer</button>
+        <button class="tab-item" id="tabFocus"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 1.5M9.5 3h5"/></svg> Focus</button>
+        <button class="tab-item" id="tabLibrary"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg> Library</button>
+        <button class="tab-item" id="tabSettings"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg> Settings</button>
     </nav>
     <section id="todoView" class="todo-view">
         <button id="closeTodo" class="close-btn">X</button>
@@ -113,8 +117,6 @@
                 </div>
             </div>
             <div id="prayerRows" class="prayer-rows"></div>
-            <select id="methodSelect" aria-label="Calculation method"></select>
-            <p class="muted"><button id="changeLoc" type="button" class="link-btn">Change location</button></p>
         </div>
     </section>
 
@@ -154,6 +156,18 @@
         </div>
     </section>
 
+    <section id="settingsView" class="todo-view">
+        <button id="closeSettings" class="close-btn">X</button>
+        <h2>Settings</h2>
+        <h3 class="sec">Prayer</h3>
+        <label class="muted" for="methodSelect">Calculation method</label>
+        <select id="methodSelect"></select>
+        <p id="locSummary" class="muted"></p>
+        <button id="changeLoc" type="button" class="link-btn">Change location</button>
+        <h3 class="sec">About</h3>
+        <p class="muted">Hueco Mundo. Prayer times are computed on this device with Adhan, so they work offline.</p>
+    </section>
+
     <section id="mangaView" class="todo-view">
         <button id="closeManga" class="close-btn">X</button>
         <h2>Manga Reader</h2>
@@ -173,6 +187,7 @@
 
     <script src="app.js"></script>
     <script src="prayer.js"></script>
+    <script src="ui.js"></script>
 </body>
 
 </html>

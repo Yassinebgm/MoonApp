@@ -48,10 +48,9 @@
         </nav>
     </section>
     <nav class="tab-bar" aria-label="Main">
-        <button class="tab-item" id="tabToday"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg> Today</button>
-        <button class="tab-item" id="tabPrayer"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6a7 7 0 0 1 14 0v6z"/><path d="M12 7V3"/></svg> Prayer</button>
-        <button class="tab-item" id="tabFocus"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 1.5M9.5 3h5"/></svg> Focus</button>
-        <button class="tab-item" id="tabLibrary"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4.5 8.5 4.5 12 6c3.5-1.5 6.5-1.5 9-.5V19c-2.5-1-5.5-1-9 .5-3.5-1.5-6.5-1.5-9-.5z"/><path d="M12 6v13.5"/></svg> Library</button>
+        <button class="tab-item" id="tabToday"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg> Menu</button>
+        <button class="tab-item" id="tabProgress"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> Progress</button>
+        <button class="tab-item" id="tabFiles"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Files</button>
         <button class="tab-item" id="tabSettings"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg> Settings</button>
     </nav>
     <section id="todoView" class="todo-view">
@@ -190,6 +189,41 @@
         </form>
     </section>
 
+    <section id="progressView" class="todo-view">
+        <button id="closeProgress" class="close-btn">X</button>
+        <h2>Progress</h2>
+        <div class="lock-card">
+            <div class="muted">SPORT TODAY</div>
+            <div id="progSport"></div>
+            <div class="muted">STREAK</div>
+            <div id="progStreak" class="big-line"></div>
+        </div>
+        <div class="lock-card">
+            <div class="muted">LOCK-IN MINUTES, LAST 7 DAYS</div>
+            <div id="progLock" class="week"></div>
+            <div id="progLockTotal" class="muted"></div>
+        </div>
+        <div class="lock-card">
+            <div class="muted">TASKS</div>
+            <div id="progTasks" class="big-line"></div>
+        </div>
+    </section>
+
+    <section id="filesView" class="todo-view">
+        <button id="closeFiles" class="close-btn">X</button>
+        <h2>Local files</h2>
+        <p class="muted">Files you add are stored on this device only. PDFs and images open in the Manga reader. Audio plays here.</p>
+        <label class="primary-btn file-add">Add files<input id="fileInput" type="file" accept="application/pdf,image/*,audio/*" multiple hidden></label>
+        <p id="fileMsg" class="muted"></p>
+        <div class="lock-card">
+            <div id="nowPlaying" class="muted">Audio player</div>
+            <audio id="audioPlayer" controls preload="none"></audio>
+        </div>
+        <button id="openAllImages" class="link-btn" type="button" style="display:none">Open all images as one manga</button>
+        <ul id="fileList" class="file-list"></ul>
+        <p id="storageText" class="muted"></p>
+    </section>
+
     <section id="settingsView" class="todo-view">
         <button id="closeSettings" class="close-btn">X</button>
         <h2>Settings</h2>
@@ -222,6 +256,8 @@
     <script src="app.js"></script>
     <script src="prayer.js"></script>
     <script src="sport.js"></script>
+    <script src="progress.js"></script>
+    <script src="files.js"></script>
     <script src="ui.js"></script>
 </body>
 

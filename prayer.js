@@ -207,6 +207,14 @@ function startLock(minutes) {
 }
 
 function endLock() {
+    if (lock) {
+        // log the minutes actually spent focusing, for the Progress panel
+        const mins = Math.round((Math.min(Date.now(), lock.end) - lock.start) / 60000);
+        const stats = readJSON("hm_lockstats", {});
+        const key = dayKey(new Date());
+        stats[key] = (stats[key] || 0) + mins;
+        try { localStorage.setItem("hm_lockstats", JSON.stringify(stats)); } catch (e) { /* ignore */ }
+    }
     lock = null;
     localStorage.removeItem("hm_lock");
     if (wakeLock) {

@@ -7,36 +7,35 @@ const panels = {
     todo: document.getElementById("todoView"),
     manga: document.getElementById("mangaView"),
     sport: document.getElementById("sportView"),
+    progress: document.getElementById("progressView"),
+    files: document.getElementById("filesView"),
 };
 const tabs = {
     today: document.getElementById("tabToday"),
-    prayer: document.getElementById("tabPrayer"),
-    lock: document.getElementById("tabFocus"),
-    books: document.getElementById("tabLibrary"),
+    progress: document.getElementById("tabProgress"),
+    files: document.getElementById("tabFiles"),
     settings: document.getElementById("tabSettings"),
 };
 
 function closeAllPanels() {
-    ["prayer", "books", "settings", "todo", "manga", "sport"].forEach((k) => panels[k].classList.remove("open"));
+    Object.keys(panels).forEach((k) => { if (k !== "lock") panels[k].classList.remove("open"); });
 }
 
 // each tab: close whatever is open, then open its panel
 tabs.today.addEventListener("click", closeAllPanels);
-tabs.prayer.addEventListener("click", () => { closeAllPanels(); document.getElementById("openPrayer").click(); });
-tabs.lock.addEventListener("click", () => { closeAllPanels(); document.getElementById("openLock").click(); });
-tabs.books.addEventListener("click", () => { closeAllPanels(); document.getElementById("openBooks").click(); });
+tabs.progress.addEventListener("click", () => { closeAllPanels(); panels.progress.classList.add("open"); });
+tabs.files.addEventListener("click", () => { closeAllPanels(); panels.files.classList.add("open"); });
 tabs.settings.addEventListener("click", () => { closeAllPanels(); panels.settings.classList.add("open"); renderPrayer(); });
 document.getElementById("closeSettings").addEventListener("click", () => panels.settings.classList.remove("open"));
 document.getElementById("prayerChip").addEventListener("click", () => document.getElementById("openPrayer").click());
 
-// highlight the tab of whichever panel is open (todo and manga highlight none)
+// highlight the tab of the open panel; panels opened from a tile highlight no tab
 function syncTabs() {
     let active = "today";
     if (panels.settings.classList.contains("open")) active = "settings";
-    else if (panels.books.classList.contains("open")) active = "books";
-    else if (panels.prayer.classList.contains("open")) active = "prayer";
-    else if (panels.lock.classList.contains("open")) active = "lock";
-    else if (panels.todo.classList.contains("open") || panels.manga.classList.contains("open") || panels.sport.classList.contains("open")) active = "";
+    else if (panels.progress.classList.contains("open")) active = "progress";
+    else if (panels.files.classList.contains("open")) active = "files";
+    else if (["prayer", "books", "todo", "manga", "sport", "lock"].some((k) => panels[k].classList.contains("open"))) active = "";
     Object.keys(tabs).forEach((k) => tabs[k].classList.toggle("active", k === active));
 }
 Object.keys(panels).forEach((k) => new MutationObserver(syncTabs).observe(panels[k], { attributes: true, attributeFilter: ["class"] }));

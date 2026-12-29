@@ -387,3 +387,15 @@ h3.sec { margin: 24px 0 8px; font-size: 10px; letter-spacing: .16em; font-weight
 .week-bar.hit { background: #C9A24B; }
 .week-val { font-size: 10px; color: #E8E6DE; }
 .week-lab { font-size: 10px; color: #8890A6; }
+
+/* ---------- FILES + PROGRESS ---------- */
+.file-add { display: inline-flex; align-items: center; justify-content: center; margin: 12px 0 4px; }
+.file-list { list-style: none; margin: 12px 0; padding: 0; }
+.file-row { display: flex; align-items: center; gap: 8px; padding: 12px 0; border-bottom: 1px solid rgba(232,230,222,.1); }
+.file-info { flex: 1; min-width: 0; }
+.file-name { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-row button { min-height: 44px; padding: 0 12px; background: none; color: #E8E6DE; border: 1px solid rgba(232,230,222,.3); border-radius: 12px; font: 12px 'JetBrains Mono', monospace; cursor: pointer; }
+#audioPlayer { width: 100%; margin-top: 8px; }
+.prog-row { margin: 10px 0; font-size: 13px; }
+.prog-top { display: flex; justify-content: space-between; }
+.prog-row .lock-track.wide { margin: 6px 0 0; }

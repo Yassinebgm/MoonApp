@@ -1,4 +1,4 @@
-const CACHE_NAME = "hueco-mundo-v1.4.0";
+const CACHE_NAME = "hueco-mundo-v1.5.0";
 const LOCAL_ASSETS = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const LOCAL_ASSETS = [
   "./app.js",
   "./prayer.js",
   "./ui.js",
+  "./sport.js",
   "./manifest.json",
   "./img/icon-192.png",
   "./img/icon-512.png",

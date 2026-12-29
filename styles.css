@@ -367,3 +367,23 @@ h3.sec { margin: 24px 0 8px; font-size: 10px; letter-spacing: .16em; font-weight
 .moon-info p:not(.x) { margin: 2px 0; }
 .ground { justify-content: flex-start; padding-top: 0; padding-bottom: 92px; }
 .menu-item { background: rgba(13, 19, 33, 0.92); }
+
+/* ---------- SPORT ---------- */
+.ex-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
+.ex-chip { min-height: 44px; padding: 0 10px; background: #101727; color: #8890A6; border: 1px solid rgba(232,230,222,.16); border-radius: 22px; font: 12px 'JetBrains Mono', monospace; cursor: pointer; }
+.ex-chip.active { color: #0D1321; background: #C9A24B; border-color: #C9A24B; }
+.sport-count { font-size: 56px; font-weight: 500; line-height: 1.1; }
+.sport-count .muted { font-size: 14px; }
+.lock-track.wide { width: 100%; margin: 12px 0 16px; }
+.sport-adds { display: flex; gap: 10px; margin: 10px 0; }
+.add-btn { flex: 1; min-height: 52px; background: #101727; color: #E8E6DE; border: 1px solid rgba(232,230,222,.16); border-radius: 14px; font: 500 16px 'JetBrains Mono', monospace; cursor: pointer; }
+.inline-form { display: flex; gap: 8px; margin: 12px 0; }
+.inline-form input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; background: #101727; color: #E8E6DE; border: 1px solid rgba(232,230,222,.16); border-radius: 12px; font: 14px 'JetBrains Mono', monospace; }
+.inline-form button { min-height: 44px; padding: 0 14px; background: none; color: #E8E6DE; border: 1px solid rgba(232,230,222,.3); border-radius: 12px; font: 13px 'JetBrains Mono', monospace; cursor: pointer; }
+.big-line { font-size: 22px; margin-top: 6px; color: #C9A24B; }
+.week { display: flex; align-items: flex-end; gap: 8px; height: 120px; margin-top: 12px; }
+.week-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.week-bar { width: 100%; background: #3A4260; border-radius: 4px 4px 0 0; }
+.week-bar.hit { background: #C9A24B; }
+.week-val { font-size: 10px; color: #E8E6DE; }
+.week-lab { font-size: 10px; color: #8890A6; }
